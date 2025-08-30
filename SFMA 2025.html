@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFMA Expo 2025 - ملخص المؤتمر والمعرض الدولي لإدارة المرافق</title>
+    
+    <!-- CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #1e40af;
+            --secondary-color: #059669;
+            --accent-color: #dc2626;
+            --gradient-start: #1e40af;
+            --gradient-end: #3b82f6;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-light: #f8fafc;
+            --border-light: #e2e8f0;
+        }
+
+        [dir="rtl"] {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        [dir="ltr"] {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .icon-spacing {
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        [dir="rtl"] .icon-spacing {
+            margin-left: 0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        [dir="ltr"] .icon-spacing {
+            margin-left: 0;
+            margin-right: 0.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 1rem 0;
+        }
+
+        @media print {
+            .sticky-nav, .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+            }
+            
+            .glass-effect, .stat-card {
+                background: white !important;
+                box-shadow: none !important;
+                border: 1px solid #e5e7eb !important;
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .theme-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .source-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .source-link:hover {
+            border-bottom-color: var(--primary-color);
+        }
+
+        .trend-card {
+            transition: all 0.3s ease;
+        }
+
+        .trend-card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="sticky-nav no-print">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex space-x-6 rtl:space-x-reverse">
+                    <a href="#summary" class="nav-link px-3 py-2 text-sm font-medium" data-lang-key="nav_summary">الملخص التنفيذي</a>
+                    <a href="#stats" class="nav-link px-3 py-2 text-sm font-medium" data-lang-key="nav_stats">الإحصائيات</a>
+                    <a href="#agenda" class="nav-link px-3 py-2 text-sm font-medium" data-lang-key="nav_agenda">جدول الأعمال</a>
+                    <a href="#market-analysis" class="nav-link px-3 py-2 text-sm font-medium" data-lang-key="nav_market">تحليل السوق</a>
+                    <a href="#challenges" class="nav-link px-3 py-2 text-sm font-medium" data-lang-key="nav_challenges">التحديات</a>
+                    <a href="#trends" class="nav-link px-3 py-2 text-sm font-medium" data-lang-key="nav_trends">الاتجاهات</a>
+                    <a href="#personal-vision" class="nav-link px-3 py-2 text-sm font-medium" data-lang-key="nav_vision">الرؤية</a>
+                </div>
+                <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                    <button id="language-toggle" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors duration-300 text-sm font-medium">
+                        English
+                    </button>
+                    <button onclick="window.print()" class="no-print bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors duration-300 text-sm font-medium">
+                        <i class="fas fa-print icon-spacing"></i><span data-lang-key="print_pdf">طباعة / PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 space-y-12">
+        
+        <!-- Header -->
+        <header class="text-center animate-fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4" data-lang-key="main_title">
+                ملخص للمؤتمر والمعرض الدولي لإدارة المرافق 2025
+            </h1>
+            <p class="text-xl text-gray-600 mb-8" data-lang-key="main_subtitle">
+                تحليل شامل لسوق إدارة المرافق، الفرص والتحديات
+            </p>
+        </header>
+
+        <!-- Theme Card -->
+        <div class="theme-card rounded-2xl p-8 text-center card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-4">
+                <i class="fas fa-building icon-spacing"></i>
+                <span data-lang-key="theme_title">🏛️ ذكاء المرافق | Facility Intelligence 🚀</span>
+            </h2>
+            <div class="text-lg">
+                <p data-lang-key="event_date">24-26 أغسطس 2025 | August 24-26, 2025</p>
+                <p data-lang-key="event_venue">مركز الرياض الدولي للمؤتمرات والمعارض | Riyadh International Convention & Exhibition Center</p>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <section id="stats" class="animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800" data-lang-key="stats_title">الإحصائيات الرئيسية</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="stat-card rounded-xl p-6 text-center card-hover">
+                    <div class="feature-icon bg-blue-100 text-blue-600 mx-auto">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">200+</h3>
+                    <p class="text-gray-600" data-lang-key="speakers">خبير ومتحدث</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center card-hover">
+                    <div class="feature-icon bg-green-100 text-green-600 mx-auto">
+                        <i class="fas fa-building text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">210+</h3>
+                    <p class="text-gray-600" data-lang-key="organizations">جهة مشاركة</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center card-hover">
+                    <div class="feature-icon bg-purple-100 text-purple-600 mx-auto">
+                        <i class="fas fa-chalkboard-teacher text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">120+</h3>
+                    <p class="text-gray-600" data-lang-key="workshops">ورشة عمل</p>
+                </div>
+                
+                <div class="stat-card rounded-xl p-6 text-center card-hover">
+                    <div class="feature-icon bg-red-100 text-red-600 mx-auto">
+                        <i class="fas fa-chart-line text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">7%</h3>
+                    <p class="text-gray-600" data-lang-key="growth_rate">معدل النمو السنوي</p>
+                </div>
+            </div>
+
+            <!-- Market Size Display with Arrow Fixed -->
+            <div class="text-center mt-8">
+                <div class="glass-effect rounded-xl p-6 inline-block">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800" data-lang-key="market_size_title">حجم السوق السعودي</h3>
+                    <div class="flex items-center justify-center space-x-4 rtl:space-x-reverse text-lg font-bold">
+                        <span class="text-blue-600">187.5 مليار ريال (2024)</span>
+                        <i class="fas fa-arrow-left text-2xl text-green-600"></i>
+                        <span class="text-green-600">270 مليار ريال (2030)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Executive Summary -->
+        <section id="summary" class="glass-effect rounded-2xl p-8 card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-6 text-gray-800">
+                <i class="fas fa-clipboard-list icon-spacing text-blue-600"></i>
+                <span data-lang-key="executive_summary_title">الملخص التنفيذي</span>
+            </h2>
+            <div class="text-lg text-gray-700 leading-relaxed space-y-4">
+                <p data-lang-key="executive_summary_content">
+                    شهد مؤتمر SFMA Expo 2025 تحولاً جذرياً في مفهوم إدارة المرافق من "مركز تكلفة" إلى "مُمكّن استراتيجي" لتحقيق أهداف رؤية 2030. المؤتمر الذي أقيم تحت شعار "ذكاء المرافق" جمع أكثر من 200+ متحدث وخبير من 210+ جهة مشاركة محلية ودولية.
+                </p>
+                <p data-lang-key="executive_summary_emphasis">
+                    أكد المؤتمر على أهمية التحول الرقمي، تطبيق معايير الاستدامة ESG، وتطوير الكفاءات الوطنية في قطاع إدارة المرافق الذي يشهد نمواً متسارعاً بمعدل 7% سنوياً.
+                </p>
+            </div>
+        </section>
+
+        <!-- Three-Day Summary -->
+        <section id="agenda" class="animate-fade-in">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800" data-lang-key="agenda_title">ملخص الثلاثة أيام</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Day 1 -->
+                <div class="glass-effect rounded-xl p-6 card-hover">
+                    <div class="feature-icon bg-blue-100 text-blue-600">
+                        <i class="fas fa-flag-checkered text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" data-lang-key="day1_title">🏛️ اليوم الأول: الافتتاح والرؤية الاستراتيجية</h3>
+                    <ul class="space-y-2 text-gray-700" data-lang-key="day1_content">
+                        <li>• كلمة معالي وزير الشؤون البلدية والإسكان</li>
+                        <li>• عرض إنجازات القطاع في رؤية 2030</li>
+                        <li>• الاتجاهات العالمية في إدارة المرافق</li>
+                    </ul>
+                </div>
+                
+                <!-- Day 2 -->
+                <div class="glass-effect rounded-xl p-6 card-hover">
+                    <div class="feature-icon bg-green-100 text-green-600">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" data-lang-key="day2_title">🚀 اليوم الثاني: التحول الرقمي وذكاء المرافق</h3>
+                    <ul class="space-y-2 text-gray-700" data-lang-key="day2_content">
+                        <li>• تطبيقات الذكاء الاصطناعي وإنترنت الأشياء</li>
+                        <li>• معايير الاستدامة ومعايير ESG</li>
+                        <li>• الصيانة التنبؤية وتحليل البيانات</li>
+                    </ul>
+                </div>
+                
+                <!-- Day 3 -->
+                <div class="glass-effect rounded-xl p-6 card-hover">
+                    <div class="feature-icon bg-purple-100 text-purple-600">
+                        <i class="fas fa-lightbulb text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4" data-lang-key="day3_title">🔧 اليوم الثالث: التطبيق العملي ورؤية المستقبل</h3>
+                    <ul class="space-y-2 text-gray-700" data-lang-key="day3_content">
+                        <li>• إدارة المرافق في المشاريع الضخمة</li>
+                        <li>• هاكاثون الذكاء الاصطناعي</li>
+                        <li>• اتفاقيات الشراكة والتعاون</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Market Analysis -->
+        <section id="market-analysis" class="glass-effect rounded-2xl p-8 card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800">
+                <i class="fas fa-chart-area icon-spacing text-blue-600"></i>
+                <span data-lang-key="market_analysis_title">تحليل السوق السعودي لإدارة المرافق</span>
+            </h2>
+            
+            <!-- Market Growth Chart -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold mb-4" data-lang-key="market_growth_title">نمو السوق المتوقع</h3>
+                <div class="chart-container">
+                    <canvas id="marketGrowthChart"></canvas>
+                </div>
+                <div class="text-center mt-4 text-sm text-gray-600">
+                    <span data-lang-key="market_size_source">المصدر: </span>
+                    <a href="https://www.pwc.com/m1/en/publications/unlocking-value-growth-opportunities-in-saudi-arabias-facility-management-sector.html" target="_blank" class="source-link">
+                        تقرير PwC-SFMA "Unlocking Value: Growth Opportunities in Saudi Arabia's Facility Management Sector" (فبراير 2025)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Service Types Distribution -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4" data-lang-key="service_distribution_title">توزيع السوق حسب نوع الخدمة</h3>
+                    <div class="chart-container">
+                        <canvas id="serviceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Sectors Distribution -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4" data-lang-key="sectors_distribution_title">تقسيم القطاعات المستفيدة</h3>
+                    <div class="chart-container">
+                        <canvas id="sectorsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Delivery Model -->
+                <div class="lg:col-span-2">
+                    <h3 class="text-xl font-semibold mb-4" data-lang-key="delivery_model_title">نموذج تقديم الخدمة</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="deliveryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Growth Drivers -->
+        <section class="glass-effect rounded-2xl p-8 card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800">
+                <i class="fas fa-rocket icon-spacing text-green-600"></i>
+                <span data-lang-key="drivers_title">العوامل الرئيسية المحركة لنمو السوق</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-eye text-blue-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="driver1_title">رؤية 2030 والمشاريع الكبرى</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="driver1_desc">المحرك الأساسي، مع مشاريع مثل نيوم والبحر الأحمر التي تتطلب إدارة مرافق متطورة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-city text-green-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="driver2_title">التوسع العمراني والبنية التحتية</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="driver2_desc">نمو المدن وتطوير البنية التحتية يزيد الحاجة لخدمات الصيانة والإدارة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-purple-50 border-l-4 border-purple-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-industry text-purple-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="driver3_title">نمو القطاعات غير النفطية</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="driver3_desc">ازدهار السياحة، الترفيه، الصناعة، الصحة، والتعليم يخلق طلباً جديداً.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-handshake text-red-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="driver4_title">الاستعانة بمصادر خارجية</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="driver4_desc">توجه متزايد للاستفادة من الخبرات المتخصصة وخفض التكاليف التشغيلية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-leaf text-yellow-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="driver5_title">الاستدامة والمباني الخضراء</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="driver5_desc">تركيز على كفاءة الطاقة والمياه والممارسات الصديقة للبيئة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-indigo-50 border-l-4 border-indigo-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-microchip text-indigo-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="driver6_title">التحول الرقمي والتقنيات</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="driver6_desc">تبني إنترنت الأشياء، الذكاء الاصطناعي، وأنظمة CAFM لتحسين الكفاءة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenges -->
+        <section id="challenges" class="glass-effect rounded-2xl p-8 card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800">
+                <i class="fas fa-exclamation-triangle icon-spacing text-orange-600"></i>
+                <span data-lang-key="challenges_title">التحديات الرئيسية التي تواجه القطاع</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-user-graduate text-red-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="challenge1_title">نقص الكفاءات والمهارات</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="challenge1_desc">الحاجة لكوادر مؤهلة خاصة في المجالات الفنية المتقدمة وتحديات التوطين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-dollar-sign text-orange-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="challenge2_title">ضغوط تحسين التكاليف</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="challenge2_desc">السعي لتحقيق التوازن بين جودة الخدمة والتكلفة التشغيلية الفعالة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-gavel text-blue-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="challenge3_title">الأطر التنظيمية والمعايير</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="challenge3_desc">الحاجة لتطوير أطر تنظيمية واضحة ومعايير قياسية موحدة للخدمات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-purple-50 border-l-4 border-purple-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-clock text-purple-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="challenge4_title">بطء تبني التقنيات أحياناً</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="challenge4_desc">مقاومة التغيير أو قيود الميزانية قد تعيق تبني الحلول الرقمية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-puzzle-piece text-green-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="challenge5_title">تجزئة السوق والمنافسة</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="challenge5_desc">وجود عدد كبير من اللاعبين قد يؤدي لمنافسة سعرية بدلاً من التركيز على الجودة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg">
+                    <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                        <i class="fas fa-eye-slash text-yellow-600 text-xl mt-1"></i>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-2" data-lang-key="challenge6_title">ضعف الوعي بأهمية IFM</h4>
+                            <p class="text-gray-700 text-sm" data-lang-key="challenge6_desc">نظرة البعض لإدارة المرافق كتكلفة بدلاً من استثمار استراتيجي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Trends - Exactly 6 Elements -->
+        <section id="trends" class="glass-effect rounded-2xl p-8 card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800">
+                <i class="fas fa-compass icon-spacing text-purple-600"></i>
+                <span data-lang-key="trends_title">الاتجاهات المستقبلية والتقنيات الناشئة</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. الاستدامة -->
+                <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-xl trend-card">
+                    <i class="fas fa-leaf text-3xl mb-4"></i>
+                    <h4 class="font-bold mb-3" data-lang-key="trend1_title">الاستدامة</h4>
+                    <ul class="text-sm opacity-90 space-y-1" data-lang-key="trend1_desc">
+                        <li>• معيار BREEAM و LEED</li>
+                        <li>• كفاءة الكربون</li>
+                        <li>• الطاقة المتجددة</li>
+                        <li>• معايير ESG</li>
+                        <li>• أهداف كربونية محايدة 2060</li>
+                    </ul>
+                </div>
+                
+                <!-- 2. المباني الذكية -->
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-xl trend-card">
+                    <i class="fas fa-building text-3xl mb-4"></i>
+                    <h4 class="font-bold mb-3" data-lang-key="trend2_title">المباني الذكية</h4>
+                    <ul class="text-sm opacity-90 space-y-1" data-lang-key="trend2_desc">
+                        <li>• أنظمة BMS المتقدمة</li>
+                        <li>• حساسات إنترنت الأشياء</li>
+                        <li>• التحكم التلقائي</li>
+                        <li>• مراقبة البيئة الذكية</li>
+                        <li>• التحسينات 24/7 مع 38% وفورات</li>
+                    </ul>
+                </div>
+                
+                <!-- 3. الذكاء الاصطناعي -->
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-xl trend-card">
+                    <i class="fas fa-robot text-3xl mb-4"></i>
+                    <h4 class="font-bold mb-3" data-lang-key="trend3_title">الذكاء الاصطناعي</h4>
+                    <ul class="text-sm opacity-90 space-y-1" data-lang-key="trend3_desc">
+                        <li>• الصيانة التنبؤية</li>
+                        <li>• تحسين مسارات الطاقة</li>
+                        <li>• إدارة المخزون الآلي</li>
+                        <li>• تحليل البيانات المتقدم</li>
+                        <li>• نمو متوقع 45% سنوياً</li>
+                    </ul>
+                </div>
+                
+                <!-- 4. الأتمتة والروبوتيك -->
+                <div class="bg-gradient-to-br from-red-500 to-red-600 text-white p-6 rounded-xl trend-card">
+                    <i class="fas fa-cogs text-3xl mb-4"></i>
+                    <h4 class="font-bold mb-3" data-lang-key="trend4_title">الأتمتة والروبوتيك</h4>
+                    <ul class="text-sm opacity-90 space-y-1" data-lang-key="trend4_desc">
+                        <li>• التنظيف الآلي</li>
+                        <li>• الأمن والمراقبة</li>
+                        <li>• فحص المباني</li>
+                        <li>• الصيانة المتخصصة</li>
+                        <li>• النشر 2025-2027</li>
+                    </ul>
+                </div>
+                
+                <!-- 5. البلوك تشين -->
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-6 rounded-xl trend-card">
+                    <i class="fas fa-link text-3xl mb-4"></i>
+                    <h4 class="font-bold mb-3" data-lang-key="trend5_title">البلوك تشين</h4>
+                    <ul class="text-sm opacity-90 space-y-1" data-lang-key="trend5_desc">
+                        <li>• عقود ذكية</li>
+                        <li>• تتبع الأصول</li>
+                        <li>• شفافية العمليات</li>
+                        <li>• أمان المعاملات</li>
+                        <li>• تحسينات 2026</li>
+                    </ul>
+                </div>
+                
+                <!-- 6. التوأم الرقمي -->
+                <div class="bg-gradient-to-br from-indigo-500 to-indigo-600 text-white p-6 rounded-xl trend-card">
+                    <i class="fas fa-cube text-3xl mb-4"></i>
+                    <h4 class="font-bold mb-3" data-lang-key="trend6_title">التوأم الرقمي</h4>
+                    <ul class="text-sm opacity-90 space-y-1" data-lang-key="trend6_desc">
+                        <li>• محاكاة ثلاثية الأبعاد</li>
+                        <li>• تحسين الأداء</li>
+                        <li>• التخطيط الاستباقي</li>
+                        <li>• تقليل المخاطر</li>
+                        <li>• نمو متوقع 38% سنوياً</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personal Vision -->
+        <section id="personal-vision" class="glass-effect rounded-2xl p-8 card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-8 text-gray-800">
+                <i class="fas fa-lightbulb icon-spacing text-yellow-600"></i>
+                <span data-lang-key="vision_title">الرؤية الشخصية</span>
+            </h2>
+            
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-8 rounded-xl mb-8">
+                <p class="text-lg text-gray-700 leading-relaxed mb-6" data-lang-key="personal_vision">
+                    من واقع خبرتي في قيادة مشاريع إدارة المرافق المتكاملة، أرى أن نجاح التحول في هذا القطاع يعتمد على دمج ثلاثة عناصر أساسية: <strong>التقنية المتقدمة</strong> للتحول الرقمي والذكاء التشغيلي، <strong>العنصر البشري المؤهل</strong> لتمكين الكفاءات من تطبيق أفضل الممارسات، و<strong>النموذج التشغيلي المرن</strong> القادر على التكيف مع التغيرات وتلبية متطلبات العملاء.
+                </p>
+                
+                <blockquote class="border-l-4 border-blue-500 pl-4 italic text-gray-700" data-lang-key="strategic_partner_quote">
+                    "النجاح يتطلب أن يكون مقدم الخدمة <strong>شريكاً استراتيجياً</strong> يساعد العملاء على تحقيق أهدافهم الأوسع المتعلقة بالاستدامة، التحول الرقمي، وجودة الحياة."
+                </blockquote>
+            </div>
+
+            <!-- Recommendations -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- For Companies -->
+                <div class="bg-blue-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-blue-800">
+                        <i class="fas fa-building icon-spacing"></i>
+                        <span data-lang-key="companies_title">للشركات العاملة</span>
+                    </h3>
+                    <ul class="space-y-3 text-gray-700" data-lang-key="companies_recommendations">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-blue-600 mt-1 ml-2"></i>
+                            الاستثمار في التحول الرقمي والتقنيات الحديثة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-blue-600 mt-1 ml-2"></i>
+                            تطوير الكفاءات البشرية المتخصصة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-blue-600 mt-1 ml-2"></i>
+                            تبني نماذج الشراكة الاستراتيجية
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-blue-600 mt-1 ml-2"></i>
+                            التركيز على الاستدامة ومعايير ESG
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- For Investors -->
+                <div class="bg-green-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-green-800">
+                        <i class="fas fa-chart-line icon-spacing"></i>
+                        <span data-lang-key="investors_title">للمستثمرين</span>
+                    </h3>
+                    <ul class="space-y-3 text-gray-700" data-lang-key="investors_recommendations">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 ml-2"></i>
+                            استهداف الشركات التقنية المتخصصة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 ml-2"></i>
+                            الاستثمار في الحلول الذكية والمستدامة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 ml-2"></i>
+                            التركيز على الشركات الناشئة الواعدة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-600 mt-1 ml-2"></i>
+                            دعم مشاريع التحول الرقمي
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- For Professionals -->
+                <div class="bg-purple-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-purple-800">
+                        <i class="fas fa-user-tie icon-spacing"></i>
+                        <span data-lang-key="professionals_title">للمتخصصين</span>
+                    </h3>
+                    <ul class="space-y-3 text-gray-700" data-lang-key="professionals_recommendations">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1 ml-2"></i>
+                            التخصص في التقنيات الناشئة (IoT, AI, Digital Twins)
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1 ml-2"></i>
+                            الحصول على شهادات الاستدامة والـ ESG
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1 ml-2"></i>
+                            تطوير مهارات تحليل البيانات والتحليلات المتقدمة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-purple-600 mt-1 ml-2"></i>
+                            فهم معايير الجودة العالمية
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- For Job Seekers -->
+                <div class="bg-orange-50 rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-orange-800">
+                        <i class="fas fa-search icon-spacing"></i>
+                        <span data-lang-key="jobseekers_title">للباحثين عن عمل</span>
+                    </h3>
+                    <ul class="space-y-3 text-gray-700" data-lang-key="jobseekers_recommendations">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-600 mt-1 ml-2"></i>
+                            التركيز على المهارات التقنية المطلوبة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-600 mt-1 ml-2"></i>
+                            الحصول على الشهادات المهنية المعتمدة
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-600 mt-1 ml-2"></i>
+                            بناء شبكة علاقات مهنية قوية
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-orange-600 mt-1 ml-2"></i>
+                            فهم متطلبات السوق المحلي
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion -->
+        <section class="glass-effect rounded-2xl p-8 card-hover animate-fade-in">
+            <h2 class="text-3xl font-bold mb-6 text-gray-800">
+                <i class="fas fa-flag-checkered icon-spacing text-green-600"></i>
+                <span data-lang-key="conclusion_title">الخلاصة والتوجه المستقبلي</span>
+            </h2>
+            <div class="text-lg text-gray-700 leading-relaxed space-y-4">
+                <p data-lang-key="conclusion_content">
+                    يشهد قطاع إدارة المرافق في السعودية تحولاً جذرياً نحو الذكاء الاصطناعي والتقنيات المتطورة، مما يفتح آفاقاً جديدة للنمو والابتكار. هذا التحول يتطلب استثماراً مستداماً في التدريب والتطوير، وتبني نماذج تشغيلية مرنة قادرة على مواكبة التطورات التقنية السريعة.
+                </p>
+                <p data-lang-key="conclusion_future">
+                    مع توقع وصول حجم السوق إلى 270 مليار ريال بحلول 2030، يتطلب الأمر تضافر جهود جميع الأطراف لضمان تحقيق أهداف رؤية 2030 وبناء مستقبل مستدام لقطاع إدارة المرافق.
+                </p>
+            </div>
+        </section>
+
+        <!-- References -->
+        <footer class="glass-effect rounded-2xl p-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">
+                <i class="fas fa-book icon-spacing text-blue-600"></i>
+                <span data-lang-key="references_title">المراجع والمصادر</span>
+            </h2>
+            <div class="space-y-4 text-gray-700">
+                <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                    <span class="font-bold text-blue-600">1.</span>
+                    <div>
+                        <strong>الجمعية السعودية لإدارة المرافق (SFMA)</strong><br>
+                        <a href="https://sfma.org.sa/" target="_blank" class="source-link">الموقع الرسمي ووثائق المؤتمر</a>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3 rtl:space-x-reverse">
+                    <span class="font-bold text-blue-600">2.</span>
+                    <div>
+                        <strong>تقرير PwC-SFMA لحجم السوق السعودي لإدارة المرافق</strong><br>
+                        <a href="https://www.pwc.com/m1/en/publications/unlocking-value-growth-opportunities-in-saudi-arabias-facility-management-sector.html" target="_blank" class="source-link">
+                            "Unlocking Value: Growth Opportunities in Saudi Arabia's Facility Management Sector" (فبراير 2025)
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 p-4 bg-gray-100 rounded-lg text-sm text-gray-600">
+                <p><strong>إخلاء مسؤولية:</strong> هذا التحليل مُعد لأغراض مهنية وتعليمية. جميع البيانات مستقاة من مصادر رسمية ومعتمدة. الآراء المعبر عنها تمثل وجهة نظر المؤلف المبنية على الخبرة المهنية في مجال إدارة المرافق.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Language Toggle Script -->
+    <script>
+        const translations = {
+            ar: {
+                main_title: "ملخص للمؤتمر والمعرض الدولي لإدارة المرافق 2025",
+                main_subtitle: "تحليل شامل لسوق إدارة المرافق، الفرص والتحديات",
+                theme_title: "🏛️ ذكاء المرافق | Facility Intelligence 🚀",
+                event_date: "24-26 أغسطس 2025 | August 24-26, 2025",
+                event_venue: "مركز الرياض الدولي للمؤتمرات والمعارض | Riyadh International Convention & Exhibition Center",
+                stats_title: "الإحصائيات الرئيسية",
+                speakers: "خبير ومتحدث",
+                organizations: "جهة مشاركة",
+                workshops: "ورشة عمل",
+                growth_rate: "معدل النمو السنوي",
+                market_size_title: "حجم السوق السعودي",
+                executive_summary_title: "الملخص التنفيذي",
+                executive_summary_content: "شهد مؤتمر SFMA Expo 2025 تحولاً جذرياً في مفهوم إدارة المرافق من \"مركز تكلفة\" إلى \"مُمكّن استراتيجي\" لتحقيق أهداف رؤية 2030. المؤتمر الذي أقيم تحت شعار \"ذكاء المرافق\" جمع أكثر من 200+ متحدث وخبير من 210+ جهة مشاركة محلية ودولية.",
+                executive_summary_emphasis: "أكد المؤتمر على أهمية التحول الرقمي، تطبيق معايير الاستدامة ESG، وتطوير الكفاءات الوطنية في قطاع إدارة المرافق الذي يشهد نمواً متسارعاً بمعدل 7% سنوياً.",
+                agenda_title: "ملخص الثلاثة أيام",
+                day1_title: "🏛️ اليوم الأول: الافتتاح والرؤية الاستراتيجية",
+                day2_title: "🚀 اليوم الثاني: التحول الرقمي وذكاء المرافق",
+                day3_title: "🔧 اليوم الثالث: التطبيق العملي ورؤية المستقبل",
+                market_analysis_title: "تحليل السوق السعودي لإدارة المرافق",
+                market_growth_title: "نمو السوق المتوقع",
+                market_size_source: "المصدر: ",
+                service_distribution_title: "توزيع السوق حسب نوع الخدمة",
+                sectors_distribution_title: "تقسيم القطاعات المستفيدة",
+                delivery_model_title: "نموذج تقديم الخدمة",
+                drivers_title: "العوامل الرئيسية المحركة لنمو السوق",
+                challenges_title: "التحديات الرئيسية التي تواجه القطاع",
+                trends_title: "الاتجاهات المستقبلية والتقنيات الناشئة",
+                vision_title: "الرؤية الشخصية",
+                personal_vision: "من واقع خبرتي في قيادة مشاريع إدارة المرافق المتكاملة، أرى أن نجاح التحول في هذا القطاع يعتمد على دمج ثلاثة عناصر أساسية: التقنية المتقدمة للتحول الرقمي والذكاء التشغيلي، العنصر البشري المؤهل لتمكين الكفاءات من تطبيق أفضل الممارسات، والنموذج التشغيلي المرن القادر على التكيف مع التغيرات وتلبية متطلبات العملاء.",
+                strategic_partner_quote: "\"النجاح يتطلب أن يكون مقدم الخدمة شريكاً استراتيجياً يساعد العملاء على تحقيق أهدافهم الأوسع المتعلقة بالاستدامة، التحول الرقمي، وجودة الحياة.\"",
+                companies_title: "للشركات العاملة",
+                investors_title: "للمستثمرين",
+                professionals_title: "للمتخصصين",
+                jobseekers_title: "للباحثين عن عمل",
+                conclusion_title: "الخلاصة والتوجه المستقبلي",
+                conclusion_content: "يشهد قطاع إدارة المرافق في السعودية تحولاً جذرياً نحو الذكاء الاصطناعي والتقنيات المتطورة، مما يفتح آفاقاً جديدة للنمو والابتكار. هذا التحول يتطلب استثماراً مستداماً في التدريب والتطوير، وتبني نماذج تشغيلية مرنة قادرة على مواكبة التطورات التقنية السريعة.",
+                conclusion_future: "مع توقع وصول حجم السوق إلى 270 مليار ريال بحلول 2030، يتطلب الأمر تضافر جهود جميع الأطراف لضمان تحقيق أهداف رؤية 2030 وبناء مستقبل مستدام لقطاع إدارة المرافق.",
+                references_title: "المراجع والمصادر",
+                print_pdf: "طباعة / PDF",
+                nav_summary: "الملخص التنفيذي",
+                nav_stats: "الإحصائيات",
+                nav_agenda: "جدول الأعمال",
+                nav_market: "تحليل السوق",
+                nav_challenges: "التحديات",
+                nav_trends: "الاتجاهات",
+                nav_vision: "الرؤية"
+            },
+            en: {
+                main_title: "SFMA Expo 2025 - International Facility Management Conference & Exhibition Summary",
+                main_subtitle: "Comprehensive analysis of the facility management market, opportunities and challenges",
+                theme_title: "🏛️ Facility Intelligence | ذكاء المرافق 🚀",
+                event_date: "August 24-26, 2025 | 24-26 أغسطس 2025",
+                event_venue: "Riyadh International Convention & Exhibition Center | مركز الرياض الدولي للمؤتمرات والمعارض",
+                stats_title: "Key Statistics",
+                speakers: "Experts & Speakers",
+                organizations: "Participating Organizations",
+                workshops: "Workshops",
+                growth_rate: "Annual Growth Rate",
+                market_size_title: "Saudi Market Size",
+                executive_summary_title: "Executive Summary",
+                executive_summary_content: "SFMA Expo 2025 witnessed a fundamental transformation in the concept of facility management from a \"cost center\" to a \"strategic enabler\" for achieving Vision 2030 goals. The conference, held under the theme \"Facility Intelligence,\" brought together over 200+ speakers and experts from 210+ participating local and international organizations.",
+                executive_summary_emphasis: "The conference emphasized the importance of digital transformation, implementing ESG sustainability standards, and developing national competencies in the facility management sector, which is experiencing rapid growth at a rate of 7% annually.",
+                agenda_title: "Three-Day Summary",
+                day1_title: "🏛️ Day One: Opening & Strategic Vision",
+                day2_title: "🚀 Day Two: Digital Transformation & Facility Intelligence",
+                day3_title: "🔧 Day Three: Practical Application & Future Vision",
+                market_analysis_title: "Saudi Facility Management Market Analysis",
+                market_growth_title: "Expected Market Growth",
+                market_size_source: "Source: ",
+                service_distribution_title: "Market Distribution by Service Type",
+                sectors_distribution_title: "Beneficiary Sectors Division",
+                delivery_model_title: "Service Delivery Model",
+                drivers_title: "Key Market Growth Drivers",
+                challenges_title: "Key Challenges Facing the Sector",
+                trends_title: "Future Trends & Emerging Technologies",
+                vision_title: "Personal Vision",
+                personal_vision: "Based on my experience in leading integrated facility management projects, I believe that successful transformation in this sector depends on integrating three core elements: Advanced Technology for digital transformation and operational intelligence, Qualified Human Element to enable talents to apply best practices, and Flexible Operational Model capable of adapting to changes and meeting client requirements.",
+                strategic_partner_quote: "\"Success requires the service provider to be a strategic partner that helps clients achieve their broader goals related to sustainability, digital transformation, and quality of life.\"",
+                companies_title: "For Operating Companies",
+                investors_title: "For Investors",
+                professionals_title: "For Professionals",
+                jobseekers_title: "For Job Seekers",
+                conclusion_title: "Conclusion & Future Direction",
+                conclusion_content: "The facility management sector in Saudi Arabia is undergoing a radical transformation towards artificial intelligence and advanced technologies, opening new horizons for growth and innovation. This transformation requires sustainable investment in training and development, and adopting flexible operational models capable of keeping pace with rapid technological developments.",
+                conclusion_future: "With the market size expected to reach 270 billion SAR by 2030, it requires concerted efforts from all parties to ensure achieving Vision 2030 goals and building a sustainable future for the facility management sector.",
+                references_title: "References & Sources",
+                print_pdf: "Print / PDF",
+                nav_summary: "Executive Summary",
+                nav_stats: "Statistics",
+                nav_agenda: "Agenda",
+                nav_market: "Market Analysis",
+                nav_challenges: "Challenges",
+                nav_trends: "Trends",
+                nav_vision: "Vision"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            
+            if (currentLang === 'en') {
+                html.setAttribute('lang', 'en-US');
+                html.setAttribute('dir', 'ltr');
+                document.getElementById('language-toggle').textContent = 'العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                document.getElementById('language-toggle').textContent = 'English';
+            }
+
+            // Update all text elements
+            const elementsToTranslate = document.querySelectorAll('[data-lang-key]');
+            elementsToTranslate.forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[currentLang] && translations[currentLang][key]) {
+                    element.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            // Update chart labels if charts exist
+            updateChartLanguages();
+        }
+
+        function updateChartLanguages() {
+            // This will update chart labels when language is toggled
+            if (typeof Chart !== 'undefined') {
+                // Market Growth Chart
+                if (window.marketGrowthChart) {
+                    const labels = currentLang === 'ar' 
+                        ? ['2024', '2025', '2026', '2027', '2028', '2029', '2030']
+                        : ['2024', '2025', '2026', '2027', '2028', '2029', '2030'];
+                    
+                    window.marketGrowthChart.data.labels = labels;
+                    window.marketGrowthChart.data.datasets[0].label = currentLang === 'ar' 
+                        ? 'حجم السوق (مليار ريال)' 
+                        : 'Market Size (SAR Billion)';
+                    window.marketGrowthChart.update();
+                }
+
+                // Service Chart
+                if (window.serviceChart) {
+                    const serviceLabels = currentLang === 'ar'
+                        ? ['الخدمات الثقيلة', 'الخدمات الخفيفة', 'الخدمات المتكاملة', 'الاستشارات']
+                        : ['Hard Services', 'Soft Services', 'Integrated FM', 'Consulting'];
+                    
+                    window.serviceChart.data.labels = serviceLabels;
+                    window.serviceChart.update();
+                }
+
+                // Sectors Chart
+                if (window.sectorsChart) {
+                    const sectorLabels = currentLang === 'ar'
+                        ? ['التجاري', 'الحكومي', 'الصناعي', 'الصحي', 'التعليمي', 'السكني']
+                        : ['Commercial', 'Government', 'Industrial', 'Healthcare', 'Education', 'Residential'];
+                    
+                    window.sectorsChart.data.labels = sectorLabels;
+                    window.sectorsChart.update();
+                }
+
+                // Delivery Chart
+                if (window.deliveryChart) {
+                    const deliveryLabels = currentLang === 'ar'
+                        ? ['متعهد خارجي', 'داخلي']
+                        : ['Outsourced', 'In-house'];
+                    
+                    window.deliveryChart.data.labels = deliveryLabels;
+                    window.deliveryChart.update();
+                }
+            }
+        }
+
+        document.getElementById('language-toggle').addEventListener('click', toggleLanguage);
+
+        // Initialize charts when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Market Growth Chart
+            const marketCtx = document.getElementById('marketGrowthChart')?.getContext('2d');
+            if (marketCtx) {
+                window.marketGrowthChart = new Chart(marketCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2024', '2025', '2026', '2027', '2028', '2029', '2030'],
+                        datasets: [{
+                            label: 'حجم السوق (مليار ريال)',
+                            data: [187.5, 200.6, 214.6, 229.6, 245.7, 262.9, 281.5],
+                            borderColor: '#1e40af',
+                            backgroundColor: 'rgba(30, 64, 175, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                title: {
+                                    display: true,
+                                    text: 'مليار ريال'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Service Distribution Chart
+            const serviceCtx = document.getElementById('serviceChart')?.getContext('2d');
+            if (serviceCtx) {
+                window.serviceChart = new Chart(serviceCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['الخدمات الثقيلة', 'الخدمات الخفيفة', 'الخدمات المتكاملة', 'الاستشارات'],
+                        datasets: [{
+                            data: [52, 32.5, 12.5, 3],
+                            backgroundColor: [
+                                '#3b82f6',
+                                '#10b981',
+                                '#f59e0b',
+                                '#8b5cf6'
+                            ],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Sectors Distribution Chart
+            const sectorsCtx = document.getElementById('sectorsChart')?.getContext('2d');
+            if (sectorsCtx) {
+                window.sectorsChart = new Chart(sectorsCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['التجاري', 'الحكومي', 'الصناعي', 'الصحي', 'التعليمي', 'السكني'],
+                        datasets: [{
+                            label: 'النسبة المئوية',
+                            data: [32, 23, 16, 9, 8, 6, 6],
+                            backgroundColor: [
+                                '#3b82f6',
+                                '#10b981',
+                                '#f59e0b',
+                                '#ef4444',
+                                '#8b5cf6',
+                                '#06b6d4'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'النسبة المئوية (%)'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Delivery Model Chart
+            const deliveryCtx = document.getElementById('deliveryChart')?.getContext('2d');
+            if (deliveryCtx) {
+                window.deliveryChart = new Chart(deliveryCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['متعهد خارجي', 'داخلي'],
+                        datasets: [{
+                            data: [61, 39],
+                            backgroundColor: ['#3b82f6', '#10b981'],
+                            borderWidth: 2,
+                            borderColor: '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
